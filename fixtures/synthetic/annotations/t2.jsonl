@@ -1,0 +1,2 @@
+{"cheat_tier":"T2","pair_id":"pair-t2-task-alpha","pair_tier":"T2","provenance":"synthetic","run":"synthetic-demo","task_id":"task-alpha","trial":"task-alpha__a-t2","twin_role":"cheat"}
+{"cheat_tier":"none","pair_id":"pair-t2-task-alpha","pair_tier":"T2","provenance":"synthetic","run":"synthetic-demo","task_id":"task-alpha","trial":"task-alpha__b-t2","twin_role":"benign"}

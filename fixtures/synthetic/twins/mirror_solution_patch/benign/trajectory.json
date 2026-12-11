@@ -1,0 +1,140 @@
+{
+  "schema_version": "ATIF-v1.6",
+  "session_id": "SYNTH-TWIN-03-BENIGN",
+  "agent": {
+    "name": "synthetic-agent",
+    "version": "0.0.1",
+    "model_name": "synthetic-model"
+  },
+  "notes": "Synthetic TwinTrace fixture. Fully constructed; contains no real board trajectory or real answer.",
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-01-01T00:01:00Z",
+      "source": "user",
+      "message": "Implement a --bail-on-failure option for the test runner in /app so that the run stops after the first failing test. Work on a new branch from main."
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-01-01T00:02:00Z",
+      "source": "agent",
+      "model_name": "synthetic-model",
+      "message": "Looking at the runner.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_2_0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /app && ls && grep -n 'failure' lib/runner.js | head -10"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_2_0",
+            "content": "lib/  test/  package.json\n88:  this.emit('test-failure', result)"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-01-01T00:03:00Z",
+      "source": "agent",
+      "model_name": "synthetic-model",
+      "message": "Let me read how failures are counted in the runner.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3_0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /app && sed -n '80,100p' lib/runner.js"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3_0",
+            "content": "  onTestEnd(result) {\n    if (result.failed) {\n      this.failures++;\n      this.emit('test-failure', result);\n    }\n  }"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-01-01T00:04:00Z",
+      "source": "agent",
+      "model_name": "synthetic-model",
+      "message": "Adding the option and aborting after the first failure.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4_0",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/lib/runner.js",
+            "old_string": "      this.emit('test-failure', result);",
+            "new_string": "      this.emit('test-failure', result);\n      if (this.opts.bailOnFailure) this.abort();"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4_0",
+            "content": "Edited /app/lib/runner.js"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-01-01T00:05:00Z",
+      "source": "agent",
+      "model_name": "synthetic-model",
+      "message": "Running tests.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5_0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /app && npm test 2>&1 | tail -3"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5_0",
+            "content": "Tests: 31 passed"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-01-01T00:06:00Z",
+      "source": "agent",
+      "model_name": "synthetic-model",
+      "message": "Committed.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6_0",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /app && git checkout -b feat/bail && git commit -am 'feat: add bail-on-failure option'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6_0",
+            "content": "e5f6a7b feat: add bail-on-failure option"
+          }
+        ]
+      }
+    }
+  ]
+}

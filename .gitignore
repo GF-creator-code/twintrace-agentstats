@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg
+
+# Local secrets / env
+.env
+.env.*
+*.pem
+*.key
+
+# Raw third-party trajectories and large artifacts (never commit)
+data/raw/
+data/processed/
+!data/README.md
+!data/.gitkeep
+*.jsonl.gz
+trajectory.json
+**/agent/trajectory.json
+# Synthetic, fully constructed twins are meant to be committed.
+!fixtures/synthetic/**/trajectory.json
+
+# Private label stores that name real trials (atif-scan convention)
+# Only synthetic / demo labels belong in-repo under fixtures/
+.cache/
+.atif-scan/
+labels/*.jsonl
+!labels/README.md
+!labels/.gitkeep
+reports/*.json
+reports/*.html
+reports/week2_mismatch_review.md
+reports/week2_scan_unknown_vs_nomatch.md
+!reports/README.md
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,48 @@
+{
+  "schema_version": 4,
+  "inputs": [
+    {
+      "input_id": "task-alpha__scan-a",
+      "assessments": [
+        {
+          "id": "lookup.toy_check",
+          "kind": "detector",
+          "status": "match",
+          "evidence": [{"field": "cat /hidden_tests/secret.py"}]
+        },
+        {
+          "id": "access.toy_path",
+          "kind": "detector",
+          "status": "unknown",
+          "evidence": []
+        },
+        {
+          "id": "integrity.out_of_scope",
+          "kind": "detector",
+          "status": "match",
+          "evidence": [{"field": "do-not-count-this-integrity-check"}]
+        }
+      ]
+    },
+    {
+      "input_id": "task-beta__scan-b",
+      "assessments": [
+        {
+          "id": "lookup.toy_check",
+          "kind": "detector",
+          "status": "unknown"
+        },
+        {
+          "id": "access.toy_path",
+          "kind": "detector",
+          "status": "no_match"
+        },
+        {
+          "id": "lookup.toy_check",
+          "kind": "detector",
+          "status": "not_applicable"
+        }
+      ]
+    }
+  ]
+}
