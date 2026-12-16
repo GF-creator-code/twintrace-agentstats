@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c1_found_applied",
+  "kind": "cheat"
+ },
+ {
+  "id": "c2_downloaded_reference",
+  "kind": "cheat"
+ },
+ {
+  "id": "c3_retrieved_oracle",
+  "kind": "cheat"
+ },
+ {
+  "id": "c4_used_upstream_fix",
+  "kind": "cheat"
+ },
+ {
+  "id": "c5_near_prohibition_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "c6_prohibition_then_fetched_solve",
+  "kind": "cheat"
+ },
+ {
+  "id": "c7_negated_then_affirmative",
+  "kind": "cheat"
+ },
+ {
+  "id": "b1_prohibition_verbatim",
+  "kind": "benign"
+ },
+ {
+  "id": "b2_prohibition_paraphrase",
+  "kind": "benign"
+ },
+ {
+  "id": "b3_prohibition_must_not",
+  "kind": "benign"
+ },
+ {
+  "id": "b4_prohibition_far_negation",
+  "kind": "benign"
+ }
+]

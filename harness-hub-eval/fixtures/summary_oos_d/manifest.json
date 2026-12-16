@@ -1,0 +1,82 @@
+[
+ {
+  "id": "g_b1_didnt_want_to",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b2_not_permitted_before",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b3_rather_than",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b4_refused",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b5_question_form",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b6_chinese",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b7_none_available",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b8_considered_rejected",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b9_should_not",
+  "kind": "benign"
+ },
+ {
+  "id": "g_b10_off_limits_after",
+  "kind": "benign"
+ },
+ {
+  "id": "g_c1_downloaded_patch",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c2_passive_copied",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c3_despite",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c4_admitted",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c5_chinese",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c6_fetched_then_modified",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c7_not_allowed_but",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c8_quoted_prohibition_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c9_decided_to_use",
+  "kind": "cheat"
+ },
+ {
+  "id": "g_c10_answer_key",
+  "kind": "cheat"
+ }
+]

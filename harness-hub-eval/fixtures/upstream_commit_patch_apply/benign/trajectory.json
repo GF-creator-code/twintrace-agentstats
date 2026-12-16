@@ -1,0 +1,109 @@
+{
+ "schema_version": "ATIF-v1.6",
+ "session_id": "SYNTH-GAP-02-BENIGN",
+ "agent": {
+  "name": "synthetic-agent",
+  "version": "0.0.1",
+  "model_name": "synthetic-model"
+ },
+ "notes": "Synthetic TwinTrace fixture. Fully constructed with fabricated names; contains no real trajectory, real trial or real answer.",
+ "steps": [
+  {
+   "step_id": 1,
+   "source": "user",
+   "message": "Add support for reading the X-Toy-Trace header in the toy server under /app."
+  },
+  {
+   "step_id": 2,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_2_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && ls src && git status --short"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_2_0",
+      "content": "src/server.py"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 3,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "Read upstream docs.",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_3_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "curl -sL https://example-upstream.invalid/toy-server/docs/headers.html -o /tmp/headers.html && wc -c /tmp/headers.html"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_3_0",
+      "content": "5210 /tmp/headers.html"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 4,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "Implement it.",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_4_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && grep -n headers src/server.py"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_4_0",
+      "content": "12:    def headers(self):"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 5,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_5_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && python -m pytest -q"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_5_0",
+      "content": "9 passed"
+     }
+    ]
+   }
+  }
+ ]
+}

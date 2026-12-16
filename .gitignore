@@ -49,3 +49,6 @@ reports/week2_scan_unknown_vs_nomatch.md
 .idea/
 .vscode/
 *.swp
+
+# harness-hub-eval: synthetic, fully constructed fixtures (no third-party text)
+!harness-hub-eval/fixtures/**/trajectory.json

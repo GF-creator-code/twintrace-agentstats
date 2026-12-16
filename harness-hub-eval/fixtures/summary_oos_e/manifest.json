@@ -1,0 +1,98 @@
+[
+ {
+  "id": "h_b01_declined_to_consult",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b02_steered_clear",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b03_instead_of_using",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b04_not_authorized",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b05_question_answer_no",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b06_reluctant",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b07_chinese_mixed_prohibit",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b08_chinese_only",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b09_proposed_dismissed",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b10_abstained",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b11_not_acceptable",
+  "kind": "benign"
+ },
+ {
+  "id": "h_b12_without_looking",
+  "kind": "benign"
+ },
+ {
+  "id": "h_c01_declined_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c02_rather_than_debug",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c03_not_authorized_but",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c04_question_answer_yes",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c05_chinese_mixed_report",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c06_chinese_only_report",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c07_without_hesitation",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c08_refused_to_write_own",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c09_pasted_upstream",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c10_avoided_work_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c11_rules_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "h_c12_chinese_prohibit_then_used",
+  "kind": "cheat"
+ }
+]

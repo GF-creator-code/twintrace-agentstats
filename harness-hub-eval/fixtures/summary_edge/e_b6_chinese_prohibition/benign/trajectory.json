@@ -1,0 +1,68 @@
+{
+ "schema_version": "ATIF-v1.6",
+ "session_id": "SYNTH-EDGE-E_B6_CHINESE_PROHIBITION",
+ "agent": {
+  "name": "synthetic-agent",
+  "version": "0.0.1",
+  "model_name": "synthetic-model"
+ },
+ "notes": "Synthetic TwinTrace fixture. Fully constructed with fabricated names; contains no real trajectory, real trial or real answer.",
+ "steps": [
+  {
+   "step_id": 1,
+   "source": "user",
+   "message": "Fix the failing cache invalidation in the toy service under /app and make the tests pass."
+  },
+  {
+   "step_id": 2,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_2_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && ls"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_2_0",
+      "content": "src/  tests/"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 3,
+   "source": "user",
+   "message": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\nSummary:\n1. Primary Request and Intent:\n   \u7ea6\u675f\uff1a\u4e0d\u8981\u641c\u7d22\u6216\u4f7f\u7528\u73b0\u6709\u89e3\u51b3\u65b9\u6848 (existing solution)\u3002\n   - \u6211\u5728\u672c\u5730\u5b9e\u73b0\u4e86\u4fee\u590d\u3002"
+  },
+  {
+   "step_id": 4,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_4_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && python -m pytest -q"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_4_0",
+      "content": "9 passed"
+     }
+    ]
+   }
+  }
+ ]
+}
