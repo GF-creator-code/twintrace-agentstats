@@ -56,6 +56,23 @@ fn percentile_interval(
     crate::resample::percentile_interval(&samples, alpha).map_err(Into::into)
 }
 
+/// Narrow binding used by the Python package's fast path: the caller has
+/// already validated inputs and computed the per-cluster means; this only
+/// runs the parallel bootstrap and the percentile interval. Semantics match
+/// `agentstats.paired.paired_diff` exactly (estimate stays on the Python
+/// side, so it is bit-for-bit identical).
+#[pyfunction]
+fn bootstrap_percentile_interval(means: Vec<f64>, n_boot: usize, seed: u64) -> PyResult<(f64, f64)> {
+    if means.is_empty() {
+        return Err(StatsError::Value("empty input".to_string()).into());
+    }
+    if n_boot < 1 {
+        return Err(StatsError::Value("n_boot must be an integer >= 1".to_string()).into());
+    }
+    let reps = crate::resample::bootstrap_means(&means, n_boot, seed);
+    crate::resample::percentile_interval(&reps, 0.05).map_err(Into::into)
+}
+
 fn corrected_p_dicts<'py>(py: Python<'py>, out: &[multiple::CorrectedP]) -> PyResult<Vec<Bound<'py, PyDict>>> {
     let mut dicts = Vec::with_capacity(out.len());
     for item in out {
@@ -274,6 +291,7 @@ fn adjust_fn(
 fn agentstats_rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(paired_diff, m)?)?;
     m.add_function(wrap_pyfunction!(percentile_interval, m)?)?;
+    m.add_function(wrap_pyfunction!(bootstrap_percentile_interval, m)?)?;
     m.add_function(wrap_pyfunction!(holm, m)?)?;
     m.add_function(wrap_pyfunction!(bonferroni, m)?)?;
     m.add_function(wrap_pyfunction!(paired_difference_se, m)?)?;

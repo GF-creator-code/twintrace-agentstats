@@ -464,6 +464,64 @@ print(f"   coverage={coverage:.3f} median_width={median_width:.3f}")
 r = rs_mod.paired_diff([1.0, 2.0, 3.0], [0.0, 1.0, 2.0], n_boot=30, seed=0)
 check("constant collapses", r["ci95"] == (1.0, 1.0), f"{r['ci95']}")
 
+# ---------------------------------------------------------------- layer 4
+print("== Layer 4: package-level fast path (agentstats.paired_diff) ==")
+
+# The package now routes the replicate loop through the Rust core when
+# agentstats_rs is importable. Compare the integrated fast path against the
+# pure-Python path in clean subprocesses (env-controlled), sharing one
+# sample so the estimate must match bit-for-bit.
+import json  # noqa: E402
+import os  # noqa: E402
+import subprocess  # noqa: E402
+
+_PROBE = r'''
+import json, random, sys
+sys.path.insert(0, {src!r})
+import agentstats as m
+rng = random.Random(77)
+a = [rng.gauss(0.4, 1.0) for _ in range(57)]
+b = [rng.gauss(0.1, 0.5) for _ in range(57)]
+clusters = [f"t{{j // 3}}" for j in range(57)]
+r = m.paired_diff(a, b, n_boot=200000, seed=5, clusters=clusters)
+import agentstats.paired as pm
+print(json.dumps({{"estimate": r.estimate, "lo": r.ci95[0], "hi": r.ci95[1],
+                   "method": r.method, "n_clusters": r.n_clusters,
+                   "fast_path": pm._USE_RUST}}))
+'''.format(src=str(REPO / 'agentstats' / 'src'))
+
+def run_probe(env_extra: dict) -> dict:
+    env = os.environ.copy()
+    env.update(env_extra)
+    out = subprocess.run(
+        [sys.executable, "-c", _PROBE], capture_output=True, text=True, env=env, check=True
+    )
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+try:
+    fast = run_probe({})
+    pure = run_probe({"AGENTSTATS_PURE_PYTHON": "1"})
+    check("layer4 fast path active", fast["fast_path"] is True, f"{fast['fast_path']}")
+    check("layer4 pure path active", pure["fast_path"] is False, f"{pure['fast_path']}")
+    check(
+        "layer4 estimate bit-for-bit",
+        fast["estimate"] == pure["estimate"],
+        f"{fast['estimate']!r} vs {pure['estimate']!r}",
+    )
+    check("layer4 metadata equal", fast["method"] == pure["method"] and fast["n_clusters"] == pure["n_clusters"])
+    scale = max(abs(fast["lo"]), abs(fast["hi"]), 1e-6)
+    check(
+        "layer4 ci within 1% (2 sigma MC)",
+        abs(fast["lo"] - pure["lo"]) / scale < 0.01 and abs(fast["hi"] - pure["hi"]) / scale < 0.01,
+        f"fast=({fast['lo']:.6f},{fast['hi']:.6f}) pure=({pure['lo']:.6f},{pure['hi']:.6f})",
+    )
+    print(f"   fast=({fast['lo']:.6f},{fast['hi']:.6f}) pure=({pure['lo']:.6f},{pure['hi']:.6f})")
+except ImportError as exc:
+    # agentstats_rs not installed in this environment: the package falls
+    # back to pure Python, which Layer 1-3 already verify against the
+    # reference implementation.
+    print(f"   agentstats_rs not importable ({exc}); fast-path checks skipped")
+
 # ---------------------------------------------------------------- summary
 print()
 print("=" * 60)

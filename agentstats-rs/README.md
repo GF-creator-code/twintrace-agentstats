@@ -69,7 +69,12 @@ fine under CPython 3.14.
 
 ## API
 
-The pyo3 module is `agentstats_rs`; functions return plain dicts keyed
+The pyo3 module is `agentstats_rs`. `agentstats.paired_diff` in the parent
+repo imports the narrow binding `bootstrap_percentile_interval` (parallel
+replicate loop + percentile interval only) and uses it as an optional fast
+path — input validation and the point estimate stay in Python, so estimates
+are bit-for-bit identical and errors unchanged; set `AGENTSTATS_PURE_PYTHON=1`
+to disable. The general functions return plain dicts keyed
 exactly like the Python dataclass fields (`estimate`, `ci95`, `n_clusters`,
 `method`, `adjusted_score`, `misclassification_cost`, …), so the Rust port
 is a drop-in computational core for callers of the Python package.

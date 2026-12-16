@@ -16,6 +16,7 @@ Monte Carlo error. See ``equivalence_check.py`` in the repo root.
 from ._native import (  # noqa: F401
     adjust_fn as adjust,
     bonferroni,
+    bootstrap_percentile_interval,
     fpr_from_precision_recall,
     holm,
     mde_fn as mde,
@@ -32,6 +33,7 @@ from ._native import (  # noqa: F401
 __all__ = [
     "adjust",
     "bonferroni",
+    "bootstrap_percentile_interval",
     "fpr_from_precision_recall",
     "holm",
     "mde",

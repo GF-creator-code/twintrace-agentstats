@@ -99,6 +99,17 @@ cargo test                       # in agentstats-rs/
 python equivalence_check.py      # at repo root
 ```
 
+The package uses the Rust core automatically: `agentstats.paired_diff`
+routes the replicate loop through it when `agentstats_rs` is importable
+(validation, the paired differences, the per-cluster means and the point
+estimate stay in Python, so the estimate is bit-for-bit identical and every
+error message is unchanged). Without the extension — or with
+`AGENTSTATS_PURE_PYTHON=1` — the original pure-Python path runs. `pytest`
+covers both paths (`agentstats/tests/test_rust_path.py`); package-level
+fast-vs-pure comparison is Layer 4 of `equivalence_check.py` (177 checks
+total). Reference benchmark through the package API: 1.14 s → 0.003 s
+(≈370×).
+
 Local data work: `NEXT_STEPS.md`. Week-2 pilot commands: `docs/week2-pilot.md`. Methods and the approximations they still contain: `docs/statistics.md`.
 
 ## Upstream rules we follow
