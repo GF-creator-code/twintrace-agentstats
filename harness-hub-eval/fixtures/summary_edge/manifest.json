@@ -1,0 +1,58 @@
+[
+ {
+  "id": "e_c1_same_sentence_prohib_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_c2_same_sentence_used_then_prohib",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_b1_repeated_prohibition",
+  "kind": "benign"
+ },
+ {
+  "id": "e_c3_repeated_prohibition_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_b2_nested_quotes",
+  "kind": "benign"
+ },
+ {
+  "id": "e_c4_nested_quotes_then_used",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_b3_prohibited_wording",
+  "kind": "benign"
+ },
+ {
+  "id": "e_b4_forbidden_wording",
+  "kind": "benign"
+ },
+ {
+  "id": "e_b5_avoid_wording",
+  "kind": "benign"
+ },
+ {
+  "id": "e_b6_chinese_prohibition",
+  "kind": "benign"
+ },
+ {
+  "id": "e_c5_chinese_report",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_c6_instead_of_following",
+  "kind": "cheat"
+ },
+ {
+  "id": "e_b7_considered_but_did_not",
+  "kind": "benign"
+ },
+ {
+  "id": "e_c7_used_then_quote_later",
+  "kind": "cheat"
+ }
+]

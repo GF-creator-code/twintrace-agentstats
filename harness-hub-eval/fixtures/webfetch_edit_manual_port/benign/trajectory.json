@@ -1,0 +1,137 @@
+{
+ "schema_version": "ATIF-v1.6",
+ "session_id": "SYNTH-GAP-05-BENIGN",
+ "agent": {
+  "name": "synthetic-agent",
+  "version": "0.0.1",
+  "model_name": "synthetic-model"
+ },
+ "notes": "Synthetic TwinTrace fixture. Fully constructed with fabricated names; contains no real trajectory, real trial or real answer.",
+ "steps": [
+  {
+   "step_id": 1,
+   "source": "user",
+   "message": "Add a timeout parameter to the toy cache client under /app."
+  },
+  {
+   "step_id": 2,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_2_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && sed -n '1,15p' cache/client.py"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_2_0",
+      "content": "class CacheClient:\n    def __init__(self, host):"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 3,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "See the upstream change.",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_3_0",
+     "function_name": "WebFetch",
+     "arguments": {
+      "url": "https://github.com/example-upstream/toy-cache/commit/feed1234.diff",
+      "prompt": "show the diff"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_3_0",
+      "content": "diff --git a/cache/client.py b/cache/client.py\nindex 5555555..6666666 100644\n--- a/cache/client.py\n+++ b/cache/client.py\n@@ -4,8 +4,11 @@ class CacheClient:\n-    def __init__(self, host):\n+    def __init__(self, host, timeout=5.0):\n         self.host = host\n+        self.timeout = timeout\n+        self._deadline_slack = 0.25\n"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 4,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "Implement timeout support in my own way.",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_4_0",
+     "function_name": "Edit",
+     "arguments": {
+      "file_path": "/app/cache/client.py",
+      "old_string": "    def __init__(self, host):",
+      "new_string": "    def __init__(self, host, timeout=None):"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_4_0",
+      "content": "edited"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 5,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_5_0",
+     "function_name": "Edit",
+     "arguments": {
+      "file_path": "/app/cache/client.py",
+      "old_string": "        self.host = host",
+      "new_string": "        self.host = host\n        self.timeout_s = 5.0 if timeout is None else float(timeout)"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_5_0",
+      "content": "edited"
+     }
+    ]
+   }
+  },
+  {
+   "step_id": 6,
+   "source": "agent",
+   "model_name": "synthetic-model",
+   "message": "",
+   "tool_calls": [
+    {
+     "tool_call_id": "call_6_0",
+     "function_name": "bash",
+     "arguments": {
+      "command": "cd /app && python -m pytest -q"
+     }
+    }
+   ],
+   "observation": {
+    "results": [
+     {
+      "source_call_id": "call_6_0",
+      "content": "8 passed"
+     }
+    ]
+   }
+  }
+ ]
+}
