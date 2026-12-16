@@ -52,3 +52,6 @@ reports/week2_scan_unknown_vs_nomatch.md
 
 # harness-hub-eval: synthetic, fully constructed fixtures (no third-party text)
 !harness-hub-eval/fixtures/**/trajectory.json
+
+# Rust build artifacts (agentstats-rs)
+target/

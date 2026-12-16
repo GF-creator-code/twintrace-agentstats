@@ -38,6 +38,7 @@ As of 2026-12-12 (Asia/Shanghai). Stage summary: `docs/status-2026-12-12.md`; ag
 twintrace/          # label schema, taxonomy, synthetic twins, count harness
 twintrace/pilot/    # trials-index labels and the synthetic pilot report
 agentstats/         # statistics package (src layout)
+agentstats-rs/      # Rust port of the agentstats computational core (+ pyo3 bindings)
 drafts/             # maintainer post drafts (do not post from automation)
 docs/               # pinned upstream links, license memo, week-2 pilot, statistics
 data/               # local only — raw third-party traces are gitignored
@@ -78,6 +79,24 @@ column meanings: `docs/week2-pilot.md`.
 
 ```bash
 python -m pip install -e "agentstats[dev]"
+```
+
+### agentstats-rs (Rust port)
+
+`agentstats-rs/` is a Rust reimplementation of the `agentstats` computational
+core (bootstrap resampling is rayon-parallel; ≈400× on the reference
+benchmark). It ships pyo3 bindings that return plain dicts keyed exactly like
+the Python dataclass fields, so it can serve as a drop-in fast path.
+Equivalence is enforced, not assumed: `python equivalence_check.py` compares
+the Rust port against the Python original — deterministic functions within
+1e-12 relative (including every `note` string), bootstrap within Monte Carlo
+error, error paths raising `ValueError` on both sides (172 checks).
+Details, build steps and the Windows toolchain note:
+`agentstats-rs/README.md`.
+
+```bash
+cargo test                       # in agentstats-rs/
+python equivalence_check.py      # at repo root
 ```
 
 Local data work: `NEXT_STEPS.md`. Week-2 pilot commands: `docs/week2-pilot.md`. Methods and the approximations they still contain: `docs/statistics.md`.

@@ -1,0 +1,23 @@
+[package]
+name = "agentstats-rs"
+version = "0.1.0"
+edition = "2021"
+description = "ATIF-native statistics for coding-agent / harness evaluations (Rust port of twintrace-agentstats)"
+license = "MIT"
+rust-version = "1.85"
+
+[lib]
+name = "agentstats_rs"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+extension = ["dep:pyo3"]
+default = []
+
+[dependencies]
+pyo3 = { version = "0.28", features = ["extension-module"], optional = true }
+rand = "0.9"
+rayon = "1"
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7"]
+build-backend = "maturin"
+
+[project]
+name = "agentstats-rs"
+version = "0.1.0"
+description = "ATIF-native statistics (Rust port of twintrace-agentstats)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.maturin]
+features = ["extension"]
+module-name = "agentstats_rs._native"
+python-source = "python"
